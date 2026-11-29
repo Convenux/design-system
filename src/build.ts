@@ -10,13 +10,18 @@ import { fileURLToPath } from "node:url";
 import { report } from "./contrast.ts";
 import { providers } from "./providers.ts";
 import {
+  brand as violet,
   chrome,
   color,
   contrastContract,
   font,
+  foreground,
+  line,
   motion,
   radius,
+  signal,
   space,
+  surface,
   text,
   type ColorName,
   type Hex,
@@ -53,53 +58,20 @@ function css(): string {
   );
   l();
 
-  l("  /* Surfaces, darkest first. A card on a card steps up, never down. */");
-  for (const name of ["ink", "ink-2", "ink-3", "ink-4", "ink-5"] as const) {
-    l(`  --color-${name}: ${color[name]};`);
+  const groups: [string, Record<string, string>][] = [
+    ["Surfaces, darkest first. A card on a card steps up, never down.", surface],
+    ["Hairlines are decorative (1.4.11 exempt). Controls use --color-control.", line],
+    ["Text, brightest first. fg-6 is the floor; there is deliberately no fg-7.", foreground],
+    ["Violet — the one brand colour.", violet],
+    ["Signals. Named for the hue; the meaning belongs to the component.", signal],
+  ];
+  for (const [comment, group] of groups) {
+    l(`  /* ${comment} */`);
+    for (const name of Object.keys(group)) {
+      l(`  --color-${name}: ${color[name as ColorName]};`);
+    }
+    l();
   }
-  l();
-
-  l("  /* Hairlines are decorative (1.4.11 exempt). Controls use --color-control. */");
-  for (const name of ["line-subtle", "line", "line-strong", "control"] as const) {
-    l(`  --color-${name}: ${color[name]};`);
-  }
-  l();
-
-  l("  /* Text, brightest first. fg-6 is the floor; there is deliberately no fg-7. */");
-  for (const name of ["fg", "fg-2", "fg-3", "fg-4", "fg-5", "fg-6"] as const) {
-    l(`  --color-${name}: ${color[name]};`);
-  }
-  l();
-
-  l("  /* Violet — the one brand colour. */");
-  for (const name of [
-    "violet-300",
-    "violet-400",
-    "violet-500",
-    "violet-600",
-    "violet-tint",
-    "violet-edge",
-    "on-violet",
-  ] as const) {
-    l(`  --color-${name}: ${color[name]};`);
-  }
-  l();
-
-  l("  /* Signals. Named for the hue; the meaning belongs to the component. */");
-  for (const name of [
-    "mint-400",
-    "mint-tint",
-    "mint-edge",
-    "amber-400",
-    "amber-tint",
-    "amber-edge",
-    "rose-400",
-    "rose-tint",
-    "rose-edge",
-  ] as const) {
-    l(`  --color-${name}: ${color[name]};`);
-  }
-  l();
 
   l("  /* A badge, a control, a field, a panel, a card, a pill. */");
   for (const [name, px] of Object.entries(radius)) {
