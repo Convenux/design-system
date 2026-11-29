@@ -594,32 +594,7 @@ export declare const slot: { viewBox: string; glyph: string };
 
 /* -- native.js and native.d.ts --------------------------------------------- */
 
-/**
- * React Native gets plain values. One family per weight rather than a `fontWeight`:
- * Android picks the wrong file once a family ships more than two faces.
- */
-const MANROPE_FACES: Record<number, string> = {
-  400: "Regular",
-  500: "Medium",
-  600: "SemiBold",
-  700: "Bold",
-  800: "ExtraBold",
-};
-
-const MONO_FACES: Record<number, string> = {
-  400: "Regular",
-  500: "Medium",
-  600: "SemiBold",
-  700: "Bold",
-};
-
-const faces = (
-  weights: readonly number[],
-  exportPrefix: string,
-  names: Record<number, string>,
-) => weights.map((w) => `    ${w}: "${exportPrefix}_${w}${names[w]}",`).join("\n");
-
-/** The shared object literals, identical in the runtime and the declarations. */
+/** The shared object literals for React Native, identical in the runtime and the declarations. */
 function nativeData(): Record<string, string> {
   return {
     color: Object.entries(color)
@@ -631,20 +606,8 @@ function nativeData(): Record<string, string> {
     space: Object.entries(space)
       .map(([step, px]) => `  "${step}": ${px},`)
       .join("\n"),
-    text: Object.entries(text)
-      .map(
-        ([name, { size, leading }]) =>
-          `  "${name}": { fontSize: ${size}, lineHeight: ${Math.round(size * leading)} },`,
-      )
-      .join("\n"),
     duration: Object.entries(motion.duration)
       .map(([name, ms]) => `  ${name}: ${ms},`)
-      .join("\n"),
-    markSizes: Object.entries(chrome.mark)
-      .map(
-        ([k, v]) =>
-          `    ${k}: { icon: ${v.icon}, iconRadius: ${v.iconRadius}, name: ${v.name}, gap: ${v.gap} },`,
-      )
       .join("\n"),
   };
 }
@@ -668,41 +631,9 @@ export const space = {
 ${d.space}
 };
 
-/** One font file per weight, named as \`@expo-google-fonts/*\` exports them. */
-export const face = {
-  display: {
-${faces(font.display.weights, "Manrope", MANROPE_FACES)}
-  },
-  sans: {
-${faces(font.sans.weights, "Manrope", MANROPE_FACES)}
-  },
-  mono: {
-${faces(font.mono.weights, "JetBrainsMono", MONO_FACES)}
-  },
-};
-
-export const text = {
-${d.text}
-};
-
-export const chrome = {
-  mark: {
-${d.markSizes}
-  },
-  markRing: "${chrome.markRing}",
-  nameTracking: ${chrome.nameTracking.replace("em", "")},
-  barHeight: ${chrome.bar.height},
-  control: { sm: ${chrome.control.sm}, md: ${chrome.control.md} },
-};
-
 export const duration = {
 ${d.duration}
 };
-
-/** A size off the scale in a real face at a real weight; never set fontSize alone. */
-export function type(size, weight, role = "sans") {
-  return { ...text[size], fontFamily: face[role][weight ?? Math.min(...Object.keys(face[role]).map(Number))] };
-}
 `;
 }
 
@@ -726,45 +657,9 @@ export declare const space: {
 ${d.space}
 };
 
-export declare const face: {
-  display: {
-${faces(font.display.weights, "Manrope", MANROPE_FACES)}
-  };
-  sans: {
-${faces(font.sans.weights, "Manrope", MANROPE_FACES)}
-  };
-  mono: {
-${faces(font.mono.weights, "JetBrainsMono", MONO_FACES)}
-  };
-};
-export type Role = keyof typeof face;
-export type Weight<R extends Role> = keyof (typeof face)[R];
-
-export declare const text: {
-${d.text}
-};
-export type TextSize = keyof typeof text;
-
-export declare const chrome: {
-  mark: {
-${d.markSizes}
-  };
-  markRing: string;
-  /** In em: multiply by the font size for React Native's letterSpacing. */
-  nameTracking: number;
-  barHeight: number;
-  control: { sm: number; md: number };
-};
-
 export declare const duration: {
 ${d.duration}
 };
-
-export declare function type<R extends Role = "sans">(
-  size: TextSize,
-  weight?: Weight<R>,
-  role?: R,
-): { fontSize: number; lineHeight: number; fontFamily: string };
 `;
 }
 

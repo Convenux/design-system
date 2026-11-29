@@ -67,18 +67,15 @@ const mono = JetBrains_Mono({ variable: "--font-jetbrains-mono", … });
 **React Native** imports plain values:
 
 ```ts
-import { color, radius, space, type } from "@convenux/design-system/native";
+import { color, duration, radius, space } from "@convenux/design-system/native";
 
 const styles = StyleSheet.create({
-  title: { ...type("2xl", 800), color: color.fg },
+  card: { backgroundColor: color["ink-3"], borderRadius: radius.card, padding: space["4"] },
 });
 ```
 
-`type(size, weight, role)` returns `fontFamily`, `fontSize` and `lineHeight`
-together, so a size never lands in the system sans. Weights are separate font files
-rather than a `fontWeight`: Android picks the wrong file once a family has more than
-two faces.
-
+The app loads its own faces and sets its own type scale; this entry carries only the
+colours, radii, spacing steps and durations.
 ## Changing a token
 
 `src/tokens.ts` is the only file anyone edits.
