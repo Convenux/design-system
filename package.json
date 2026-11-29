@@ -27,7 +27,6 @@
   },
   "scripts": {
     "build": "node --experimental-strip-types --no-warnings src/build.ts",
-    "check": "node --experimental-strip-types --no-warnings src/build.ts --check",
     "prepublishOnly": "npm run build"
   },
   "publishConfig": {

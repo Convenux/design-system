@@ -85,7 +85,6 @@ two faces.
 
 ```bash
 npm run build    # write dist/
-npm run check    # write nothing; fail if dist/ is stale
 ```
 
 `dist/` is not in git. It is built on `prepublishOnly`, so what ships is always
