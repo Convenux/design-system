@@ -115,18 +115,14 @@ export type ColorName = keyof typeof color;
 export const font = {
   display: {
     family: "Manrope",
-    /** Weights the build asks Google for, and that expo-font bundles. */
-    weights: [600, 700, 800],
     stack: ["ui-sans-serif", "system-ui", "sans-serif"],
   },
   sans: {
     family: "Manrope",
-    weights: [400, 500, 600, 700, 800],
     stack: ["ui-sans-serif", "system-ui", "sans-serif"],
   },
   mono: {
     family: "JetBrains Mono",
-    weights: [400, 500, 600, 700],
     stack: ["ui-monospace", "monospace"],
   },
 } as const;

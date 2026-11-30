@@ -1,6 +1,6 @@
 {
   "name": "@convenux/design-system",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "One palette, two faces, three products. The Convenux design tokens and chrome.",
   "license": "UNLICENSED",
   "repository": {
@@ -27,7 +27,6 @@
   },
   "scripts": {
     "build": "node --experimental-strip-types --no-warnings src/build.ts",
-    "check": "node --experimental-strip-types --no-warnings src/build.ts --check",
     "prepublishOnly": "npm run build"
   },
   "publishConfig": {
